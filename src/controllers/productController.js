@@ -2,6 +2,12 @@ import Product from "../models/Product.js";
 
 // Crear un nuevo producto (Solo admin)
 export const createProduct = async (req, res) => {
+    const errors = validationResult(req);
+
+    if (!errors.isEmpty()) {
+        return res.status(400).json({ errors: errors.array() });
+    }
+
     const { name, description, price, stock } = req.body;
 
     try {
@@ -42,6 +48,12 @@ export const getProductById = async (req, res) => {
 
 // Actualizar producto (solo admin)
 export const updateProduct = async (req, res) => {
+    const errors = validationResult(req);
+
+    if (!errors.isEmpty()) {
+        return res.status(400).json({ errors: errors.array() });
+    }
+
     try {
         const product = await Product.findByPk(req.params.id);
 

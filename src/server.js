@@ -13,7 +13,7 @@ const startServer = async () => {
         await sequelize.authenticate();
 
         // Sincroniza todos los modelos con la DB
-        // await sequelize.sync({alter: true}); <-- Una vez sync, ya no se usa para evitar errores
+        // await sequelize.sync({ force: true }); // <-- Una vez sync, ya no se usa para evitar errores
         // console.log("Modelos sincronizados");
 
         app.listen(PORT, () => {
