@@ -1,4 +1,5 @@
 import Product from "../models/Product.js";
+import { validationResult } from "express-validator";
 
 // Crear un nuevo producto (Solo admin)
 export const createProduct = async (req, res) => {
